@@ -193,6 +193,25 @@ De esta manera, el modelo podrá aprender con la mayoría de los ejemplos y desp
 3. Si no las encontró: ¿qué crees que separó en su lugar?
 - K-Means agrupó las muestras de acuerdo con la similitud de sus características numéricas, como el rango, la duración del evento y las demás características extraídas de las señales del sensor. Es decir, identificó patrones de comportamiento similares entre las mediciones, pero estos patrones no necesariamente corresponden al tamaño real de las piezas. Esto indica que las características utilizadas no representan por completo las diferencias entre las tres categorías.
 
+### BLOQUE 1
+1. Tabla de resultados de DBSCAN
+- bEpsilon	Grupos encontrados	Puntos de ruido
+- 0.8	0	115
+- 1.0	0	115
+- 1.2	0	115
+- 1.5	2	102
+- 1.8	4	67
+- 2.0	1	46
+- 2.5	2	21
+- 3.0	1	9
+- 4.0	1	4
+- Se seleccionó un valor de eps = 2.5, ya que permitió identificar dos grupos y reducir la cantidad de puntos considerados como ruido.
+
+2. ¿Cuántos grupos encontró DBSCAN sin decirle cuántos debía encontrar? ¿Coincide con tus tres clases?
+- DBSCAN encontró dos grupos con el valor de eps = 2.5. Esto significa que no logró separar completamente las tres clases originales (chico, mediano y grande). Por lo tanto, las características de las piezas no presentan una separación clara para este método de agrupamiento.
+
+3. ¿Cuántas piezas raras detectó como ruido?
+- Con eps = 2.5, DBSCAN identificó 21 puntos como ruido dentro de los 115 registros analizados. Estos puntos fueron considerados diferentes al comportamiento de los grupos principales.
 
 ### Avance del proyecto
 Se comenzo con todo lo que tenemos que ver para crear carpetas, guardarlas de forma segura, lo commit y guardar.
