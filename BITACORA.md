@@ -224,6 +224,16 @@ De esta manera, el modelo podrá aprender con la mayoría de los ejemplos y desp
 3. Da un ejemplo concreto, de tu propio dominio, de una anomalía que tu clasificador de la semana 7 no podría manejar.
 - Un ejemplo sería una pieza que tenga un tamaño irregular o una deformación que provoque que el sensor HC-SR04 registre medidas fuera de lo normal. El clasificador de la semana 7 podría confundirla con una pieza chica, mediana o grande, porque solamente conoce esas tres clases y no fue entrenado para reconocer anomalías nuevas.
 
+### BLOQUE 2
+1. Tu umbral y por qué elegiste ese percentil.
+- Mi umbral fue de 1.1530, utilizando el percentil 95 del error de reconstrucción de las piezas normales. Elegí este percentil porque permite establecer un límite basado en el comportamiento normal de las piezas y detectar aquellas que presentan errores de reconstrucción más altos.
+
+2. Cuántas de tus piezas raras detectó, comparado con las que detectaba DBSCAN la semana pasada.
+- El autoencoder detectó las 10 anomalías sintéticas de prueba, logrando un 100% de detección. En comparación con DBSCAN, el autoencoder identificó todas las anomalías de esta prueba. Sin embargo, no tengo el número exacto de piezas raras que detectó DBSCAN para hacer una comparación directa.
+
+3. Cuántas falsas alarmas produce sobre piezas normales.
+- El autoencoder produjo 2 falsas alarmas de 35 piezas normales, es decir, clasificó incorrectamente 2 piezas normales como anómalas.
+
 ### Avance del proyecto
 Se comenzo con todo lo que tenemos que ver para crear carpetas, guardarlas de forma segura, lo commit y guardar.
 
