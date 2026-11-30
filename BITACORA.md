@@ -213,6 +213,17 @@ De esta manera, el modelo podrá aprender con la mayoría de los ejemplos y desp
 3. ¿Cuántas piezas raras detectó como ruido?
 - Con eps = 2.5, DBSCAN identificó 21 puntos como ruido dentro de los 115 registros analizados. Estos puntos fueron considerados diferentes al comportamiento de los grupos principales.
 
+## SEMANA 11
+### BLOQUE 1
+1. ¿Por qué obligar a la red a pasar por un cuello de botella es lo que hace que el truco funcione?
+- Porque al reducir la información de ocho características a solamente dos neuronas, la red tiene que aprender cuáles son los datos más importantes para poder reconstruir la entrada. Así evita simplemente copiar los datos y aprende a identificar los patrones normales de las piezas.
+
+2. ¿Por qué el autoencoder se entrena solo con piezas normales? ¿Qué pasaría si le metieras también las anómalas?
+- Se entrena solamente con piezas normales para que aprenda cómo se comportan las piezas que están dentro de las tres clases conocidas: chico, mediano y grande. Si también se entrenara con anomalías, podría aprender a reconstruirlas como si fueran normales, haciendo más difícil detectarlas.
+
+3. Da un ejemplo concreto, de tu propio dominio, de una anomalía que tu clasificador de la semana 7 no podría manejar.
+- Un ejemplo sería una pieza que tenga un tamaño irregular o una deformación que provoque que el sensor HC-SR04 registre medidas fuera de lo normal. El clasificador de la semana 7 podría confundirla con una pieza chica, mediana o grande, porque solamente conoce esas tres clases y no fue entrenado para reconocer anomalías nuevas.
+
 ### Avance del proyecto
 Se comenzo con todo lo que tenemos que ver para crear carpetas, guardarlas de forma segura, lo commit y guardar.
 
