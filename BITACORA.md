@@ -73,6 +73,33 @@ Comenzamos con la planeacion de todo lo que haremos y se instalaron las cosas ne
 3. Al comparar antes y después, ¿se parecen más entre sí las ventanas de una misma clase?
 - Al comparar las gráficas antes y después de la limpieza, se observa que la señal procesada presenta menos variaciones bruscas y una forma más suavizada. Esto permite identificar mejor el comportamiento de la señal. Aunque se espera que las ventanas de una misma clase sean más consistentes después del procesamiento, sería necesario comparar varias ventanas de la misma clase para confirmarlo.
 
+### Avance del proyecto esta semana 4
+
+**1. Qué le hice a mi señal, en orden, y por qué en ese orden.**
+
+Primero eliminé los datos vacíos o incorrectos. Después quité las mediciones fuera del rango de 2 a 400 cm. Luego apliqué un filtro de media móvil de 5 muestras para reducir el ruido. Posteriormente corregí la línea base utilizando las primeras 20 muestras de cada ventana y finalmente normalicé los valores entre 0 y 1 para facilitar la comparación de las señales.
+
+**2. Qué tanto se parecen las ventanas de una misma clase después de limpiar, comparado con antes.**
+
+Después de la limpieza las señales presentan menos variaciones bruscas y se observan más uniformes. El filtrado ayuda a reducir el ruido y la normalización permite comparar mejor las formas de las ventanas. Sin embargo, todavía es necesario comparar la galería completa para determinar qué tanto se parecen las ventanas de cada clase.
+
+**3. Si dos de mis clases se traslapan, qué voy a hacer al respecto.**
+
+Si dos clases presentan señales similares, revisaré sus ventanas y características para identificar cuáles son más difíciles de distinguir. Si es necesario, realizaré nuevas capturas para mejorar la separación entre las clases.
+
+**4. Ventanas descartadas y resultados de limpieza.**
+
+Se tenían 23,000 muestras originales y después de eliminar las mediciones fuera del rango establecido quedaron 22,276 muestras. Se descartaron 724 muestras, pero no se eliminó ninguna ventana completa.
+
+Se conservaron las 115 ventanas originales, distribuidas de la siguiente manera:
+
+- Chico: 39 ventanas.
+- Grande: 38 ventanas.
+- Mediana: 38 ventanas.
+
+El dataset limpio se guardó en `datos/datos_limpios.csv` y la gráfica de comparación se guardó en `figuras/limpieza.png`.
+
+
 ## SEMANA 5 
 ### BLOQUE 1
 | Característica | ¿Por qué debería distinguir mis clases? |
@@ -93,6 +120,20 @@ Comenzamos con la planeacion de todo lo que haremos y se instalaron las cosas ne
 
 3. Si hay dos clases que se encimen, ¿cuáles y qué vas a hacer?
 - Por el momento no puedo identificar qué clases se enciman, ya que la gráfica solamente muestra la clase grande. Para comprobarlo, necesito capturar y procesar también las piezas chicas y medianas. Después compararé sus características y, si existe un traslape, revisaré el umbral de detección y otras características que permitan diferenciarlas mejor.
+
+### Avance del proyecto
+
+**1. Qué características me quedé y cuáles descarté, con la razón.**
+
+Conservé las seis características que propuse en el Bloque 1: media, desviación estándar, mínimo, máximo, rango y duración del evento. Además, agregué características de frecuencia como frecuencia dominante, centroide y energía espectral en bandas baja, media y alta para analizar mejor el comportamiento de las señales. Por el momento no he descartado ninguna característica.
+
+**2. Cuál característica separa mejor mis clases y si coincidió con lo que predije en el Bloque 1.**
+
+Inicialmente predije que el rango y la duración del evento serían características útiles para distinguir las piezas chicas, medianas y grandes. Estas siguen siendo las principales características que estoy utilizando para compararlas. Todavía necesito revisar los resultados de las tres clases para confirmar cuál logra separarlas mejor.
+
+**3. Si tuve que recapturar, qué cambié y qué mejoró.**
+
+En esta etapa trabajé con los datos capturados anteriormente. No realicé una nueva captura ni instalé un segundo sensor. Utilicé los datos limpios para extraer las características y comparar las tres clases.
 
 ## SEMANA 6
 ### BLOQUE 1
@@ -128,6 +169,34 @@ Para comprobarlo, se utiliza la gráfica espectro.png, donde se comparan las fre
 Sin embargo, si después de analizar las gráficas se observa que no existe una diferencia importante entre las clases, se eliminarán de features.csv, ya que no estarían aportando información útil para mejorar la clasificación.
 Se dará prioridad a las características que permitan distinguir correctamente las piezas chicas, medianas y grandes.
 
+
+### Avance del proyecto
+
+**1. ¿La frecuencia me sirvió o no? Explicación física.**
+
+Agregué características de frecuencia para complementar las características del dominio del tiempo. Sin embargo, todavía no puedo asegurar que mejoren la separación de mis clases. En los resultados se observa que la mayor parte de la energía espectral se concentra en la banda baja. Esto puede deberse a que los cambios de distancia producidos por el movimiento de las piezas generan variaciones lentas en la señal del sensor ultrasónico.
+
+**2. Lista final de características con las que voy a entrenar.**
+
+Voy a utilizar las siguientes 12 características:
+
+- Media.
+- Desviación estándar.
+- Mínimo.
+- Máximo.
+- Rango.
+- Duración del evento.
+- Frecuencia dominante.
+- Centroide espectral.
+- Energía espectral total.
+- Energía de banda baja.
+- Energía de banda media.
+- Energía de banda alta.
+
+**3. ¿Cómo se ve la separación de mis clases?**
+
+Mi dataset contiene 115 ventanas distribuidas en tres clases: 39 chicas, 38 medianas y 38 grandes. La distribución está equilibrada. Espero que las características de tiempo, principalmente el rango y la duración del evento, ayuden a distinguir los tamaños. Las características de frecuencia servirán como información complementaria. La separación definitiva se comprobará durante el entrenamiento del clasificador.
+
 ## SEMANA 7 
 ### BLOQUE 1
 
@@ -155,9 +224,84 @@ De esta manera, el modelo podrá aprender con la mayoría de los ejemplos y desp
 **3. ¿El resultado coincidió con lo que predije en la semana 6?**
 
 - Los resultados muestran que existe dificultad para separar correctamente algunas clases. Esto permite relacionar el comportamiento del modelo con el análisis de las características realizado en la semana 6. También me permite identificar que necesito mejorar la separación de las clases para conseguir mejores resultados en la clasificación.
+
+### Avance del proyecto
+
+1. **Algoritmo elegido:** Elegí KNN con 5 vecinos y StandardScaler, porque permite comparar las características de las piezas y clasificarlas según su parecido con otras muestras.
+
+2. **Exactitud de entrenamiento y prueba:** Utilicé una división de 80% para entrenamiento y 20% para prueba. El modelo calcula la exactitud de prueba, pero todavía no tengo registrado el porcentaje de entrenamiento.
+
+3. **Qué confunde mi modelo:** Puede confundir piezas de diferentes tamaños cuando sus señales tienen características similares. Esto puede deberse a que el sensor HC-SR04 no siempre obtiene lecturas suficientemente diferentes entre las piezas.
+
+4. **Fuga de información:** No puedo asegurar completamente que no exista fuga de información, porque algunas ventanas de una misma pasada podrían quedar en entrenamiento y prueba. También puede influir la velocidad de mi mano al mover las piezas, haciendo que el modelo aprenda patrones del movimiento y no solamente del tamaño.
+
 ## SEMANA 8
 ### BLOQUE 1
-### BLOQUE 2
+**1. Tabla comparativa de modelos**
+
+| Modelo | Exactitud train | Exactitud test |
+|---|---:|---:|
+| KNN (semana 7) | 65.22% | 56.52% |
+| Red (10 neuronas) | 98.91% | 52.17% |
+| Red (50 neuronas) | 100.00% | 52.17% |
+
+**2. ¿Cuál modelo se queda en mi sistema y por qué?**
+
+Me quedo con KNN de 5 vecinos, porque obtuvo la mejor exactitud de prueba, con 56.52%. Aunque las redes neuronales consiguieron mejores resultados en entrenamiento, no lograron mejorar la clasificación de piezas nuevas.
+
+**3. ¿Por qué la red neuronal no necesariamente gana?**
+
+Una red neuronal necesita suficientes datos para aprender correctamente. En mi proyecto tengo pocas muestras, por lo que las redes pueden aprender demasiado bien los datos de entrenamiento, pero fallar al clasificar datos nuevos. Esto se observa en sus resultados, ya que obtuvieron hasta 100% en entrenamiento, pero solamente 52.17% en prueba.
+
+### Avance del proyecto
+
+#### 1. Tabla de acciones del sistema
+
+El sistema utiliza una banda transportadora para mover las piezas y un sensor ultrasónico HC-SR04 para medir su tamaño. Después, los datos obtenidos se envían al programa de Python, donde el modelo KNN realiza la clasificación. De acuerdo con el resultado, Arduino controla el servomotor para separar las piezas.
+
+| Clase detectada | Acción del sistema |
+|---|---|
+| Chico | El servomotor cambia de posición para desviar la pieza hacia su salida. |
+| Mediana | La banda transporta la pieza hasta la zona correspondiente a su clasificación. |
+| Grande | La pieza continúa por la banda hasta llegar a su salida asignada. |
+
+El objetivo es que la clasificación y separación de las piezas se realice de manera automática, sin tener que identificar manualmente cada una.
+
+#### 2. Exactitud en vivo comparada con la del CSV
+
+En las pruebas realizadas con el conjunto de datos del CSV, el clasificador KNN obtuvo una exactitud de 56.52% en los datos de prueba.
+
+La exactitud en vivo se medirá pasando diez piezas de cada clase, para tener un total de 30 piezas. Este resultado permitirá conocer qué tan bien funciona el sistema cuando trabaja con el sensor y la banda transportadora.
+
+La diferencia entre la exactitud del CSV y la obtenida en vivo puede deberse a que durante el funcionamiento real existen variaciones en las mediciones del sensor HC-SR04, cambios en la posición de las piezas y movimiento de la banda. Estos factores pueden modificar las características que recibe el modelo y provocar algunas clasificaciones incorrectas.
+
+- Exactitud del CSV: 56.52%.
+- Piezas probadas en vivo: 30.
+- Piezas clasificadas correctamente: Pendiente de prueba.
+- Exactitud en vivo: Pendiente de prueba.
+
+#### 3. Problemas al conectar el sistema y soluciones
+
+Durante la integración del proyecto es necesario comprobar que exista una comunicación correcta entre Python y Arduino mediante el puerto serial. También se debe verificar que el sensor HC-SR04 envíe correctamente las mediciones y que el programa pueda procesarlas para obtener una clasificación.
+
+Otro punto importante es la respuesta del servomotor, ya que debe recibir la orden correspondiente después de que el modelo identifica el tamaño de la pieza.
+
+Se realizarán pruebas por separado del sensor, la comunicación serial, la banda transportadora y el servomotor para identificar cualquier problema y corregirlo antes de ejecutar el sistema completo.
+
+#### 4. Revisión del repositorio
+
+Para preparar la revisión de la semana 9, se verificará que el repositorio contenga los siguientes elementos:
+
+- Archivo de datos originales: `datos.csv`.
+- Archivo de datos limpios: `datos_limpios.csv`.
+- Archivo de características: `features.csv`.
+- Modelo entrenado: `modelo.pkl`.
+- Los cinco scripts principales del proyecto.
+- Las figuras generadas durante las prácticas.
+- La bitácora completa de las semanas 1 a 8.
+- Video del sistema clasificando y separando las piezas.
+
+El propósito de este avance es integrar el modelo de inteligencia artificial con los componentes físicos para conseguir que la banda transportadora clasifique las piezas de acuerdo con su tamaño.
 
 ## SEMANA 10
 ### BLOQUE 1
@@ -175,6 +319,52 @@ De esta manera, el modelo podrá aprender con la mayoría de los ejemplos y desp
 - Mis clases no se separan completamente en el plano de PCA, ya que algunos puntos de las categorías chico, mediana y grande se encuentran mezclados. Esto significa que las características tienen algunas similitudes entre las clases y que no es posible distinguirlas completamente utilizando solamente las dos primeras componentes.
 3. ¿Viste algún punto atípico, cuál ventana era y qué encontraste al graficar su señal?
 - En la gráfica se observan algunos puntos alejados de la mayoría, que podrían ser datos atípicos. Sin embargo, no se puede identificar el número de ventana ni conocer cómo era su señal solamente con esta gráfica.
+
+### Avance del proyecto
+
+#### 1. Captura de piezas raras
+
+Para esta práctica se utilizarán objetos que no pertenecen a las tres clases del clasificador (chico, mediana y grande). Se eligieron objetos diferentes para comprobar cómo responde el modelo cuando recibe mediciones que no conoce.
+
+Los objetos considerados para las pruebas son:
+
+- Un tornillo, porque tiene una forma y dimensiones diferentes a las piezas normales.
+- Una goma, porque su material y forma son distintos.
+- Un pedazo de cartón, porque tiene una superficie y características diferentes.
+- Una pieza dañada o colocada al revés, para comprobar si el modelo puede confundirse cuando una pieza conocida cambia de posición o condición.
+
+Las mediciones se guardarán en el archivo `datos/anomalias.csv`, utilizando la etiqueta `anomalia`. Este archivo se mantendrá separado de `datos.csv` para no modificar los datos originales de entrenamiento.
+
+#### 2. Respuesta del clasificador ante las piezas raras
+
+El clasificador KNN fue entrenado para reconocer únicamente tres clases: chico, mediana y grande.
+
+Cuando recibe un objeto que no pertenece a ninguna de esas categorías, el modelo intenta asignarlo a la clase que considera más cercana. Por lo tanto, puede reconocer incorrectamente un objeto extraño como si fuera una pieza normal.
+
+Esto demuestra que el clasificador no identifica automáticamente los objetos desconocidos y que es necesario implementar un método adicional para detectar anomalías.
+
+Resultados de las pruebas:
+
+- Objetos probados: pendiente de registrar.
+- Predicciones del clasificador: pendiente de registrar.
+- Clase asignada a cada objeto: pendiente de registrar.
+
+#### 3. Análisis de PCA con anomalías
+
+Se generará una gráfica PCA incluyendo las piezas normales y las anomalías. Las anomalías se representarán con un símbolo diferente para distinguirlas de las tres clases originales.
+
+Con esta gráfica se podrá observar si los objetos extraños quedan separados de los grupos de piezas normales o si se mezclan con alguno de ellos.
+
+Este análisis es importante porque permite conocer qué tan diferentes son las anomalías respecto a los datos utilizados durante el entrenamiento.
+
+- Archivo de salida: `figuras/pca.png`.
+- Resultado de la separación de anomalías: pendiente de revisar la gráfica.
+
+#### 4. Conclusión
+
+Esta práctica permite comprobar las limitaciones del clasificador KNN cuando recibe objetos que no pertenecen a las clases con las que fue entrenado.
+
+Aunque el modelo puede asignar una categoría a cualquier medición, eso no significa que el objeto realmente pertenezca a ella. Por este motivo, la detección de anomalías será importante para mejorar la confiabilidad del proyecto y evitar que objetos desconocidos sean clasificados como piezas normales.
 
 ## SEMANA 11
 ### BLOQUE 1
@@ -233,6 +423,205 @@ De esta manera, el modelo podrá aprender con la mayoría de los ejemplos y desp
 
 3. Cuántas falsas alarmas produce sobre piezas normales.
 - El autoencoder produjo 2 falsas alarmas de 35 piezas normales, es decir, clasificó incorrectamente 2 piezas normales como anómalas.
+
+### Avance del proyecto
+
+#### 1. Comparación de los métodos de agrupamiento
+
+En esta práctica se compararon dos métodos de agrupamiento: K-Means y DBSCAN. También se utilizó PCA para representar los datos en dos dimensiones y observar cómo se distribuyen las piezas.
+
+K-Means trabaja buscando grupos a partir de una cantidad de agrupaciones establecida, mientras que DBSCAN busca grupos según la densidad de los datos y puede identificar puntos que no pertenecen a ningún grupo.
+
+Al comparar los resultados con las etiquetas reales, se puede observar que la estructura natural de los datos no necesariamente coincide con las tres clases del proyecto: chico, mediana y grande. Esto significa que las características medidas por el sensor no siempre separan las piezas de la misma manera que las etiquetas originales.
+
+#### 2. Parámetros utilizados en DBSCAN
+
+Para DBSCAN se utilizaron los siguientes parámetros:
+
+- `eps = 0.8`
+- `min_samples = 5`
+
+Se eligió este valor de `eps` después de realizar pruebas y observar la cantidad de grupos encontrados y los puntos identificados como ruido.
+
+Con estos parámetros, DBSCAN presentó dificultades para encontrar grupos estables y llegó a marcar las piezas como ruido. Esto indica que los datos no tienen una separación por densidad suficientemente clara con la configuración utilizada.
+
+#### 3. Tasa de detección de piezas raras
+
+DBSCAN permite identificar como ruido los datos que no pertenecen a un grupo definido. Esta característica se utilizó para evaluar las piezas raras.
+
+- Piezas raras registradas: 10.
+- Piezas raras detectadas como ruido: 10.
+- Tasa de detección: 100%.
+
+Aunque se detectaron las piezas raras, el resultado debe analizarse con cuidado, porque DBSCAN también puede marcar piezas normales como ruido. Por eso no basta con tener una tasa de detección alta; también es importante revisar las falsas detecciones.
+
+#### 4. Reflexión sobre el agrupamiento
+
+Esta práctica me permitió entender que las etiquetas que asignamos durante la captura de datos no siempre representan la estructura natural que encuentra un algoritmo de agrupamiento.
+
+El agrupamiento trabaja con las características numéricas de las piezas y no conoce previamente las categorías. Por eso puede encontrar separaciones diferentes a las esperadas.
+
+También aprendí que DBSCAN puede ser útil para detectar datos extraños, pero que sus resultados dependen mucho de los parámetros utilizados. Si la densidad de los datos no es adecuada, puede clasificar demasiados puntos como ruido.
+
+Esto demuestra que para mi proyecto no es suficiente con clasificar las piezas por tamaño; también es importante analizar las características de los datos y detectar cuándo una medición no corresponde a una pieza normal.
+
+#### 5. Figura comparativa
+
+Se generó la figura `figuras/clustering.png` para comparar en el mismo plano PCA las etiquetas reales, los grupos encontrados por K-Means y los resultados de DBSCAN.
+
+
+## SEMANA 12
+### BLOQUE 1
+
+**1. ¿Por qué obligar a la red a pasar por un cuello de botella hace que funcione el autoencoder?**
+
+El cuello de botella obliga a la red neuronal a comprimir la información de entrada utilizando menos neuronas. De esta manera, no puede copiar directamente todos los datos, sino que debe aprender cuáles son las características más importantes para reconstruirlos. Así aprende los patrones de las piezas normales y puede identificar cuándo una pieza presenta características diferentes.
+
+**2. ¿Por qué el autoencoder se entrena solamente con piezas normales? ¿Qué pasaría si también se incluyeran las anómalas?**
+
+Se entrena solamente con piezas normales porque el objetivo es que aprenda cómo son las piezas que pertenecen a las clases chico, mediana y grande. Cuando recibe una pieza diferente, puede presentar un error de reconstrucción mayor y detectarla como anomalía.
+
+Si también se entrenara con piezas anómalas, la red podría aprender a reconstruirlas como si fueran normales, haciendo más difícil identificarlas correctamente.
+
+**3. Da un ejemplo concreto de una anomalía que tu clasificador de la semana 7 no podría manejar.**
+
+Un ejemplo sería un tornillo colocado frente al sensor HC-SR04. El clasificador KNN de la semana 7 solamente conoce las clases chico, mediana y grande, por lo que intentaría clasificar el tornillo dentro de alguna de ellas, aunque no sea una pieza normal del proyecto.
+
+Con el autoencoder se busca detectar este tipo de objetos mediante el error de reconstrucción, sin necesidad de conocer previamente todas las anomalías posibles.
+
+### Bloque 2: Autoencoder y elección del umbral
+
+**1. Tu umbral y por qué elegiste ese percentil, en función de tu proceso.**
+
+El umbral obtenido fue de **1.1530**, utilizando el percentil 95 de los errores de reconstrucción de las piezas normales. Elegí este percentil porque permite detectar piezas diferentes sin generar demasiadas falsas alarmas. En mi proyecto es importante identificar objetos que no pertenecen a las tres clases, pero también evitar que la banda se detenga constantemente por errores.
+
+**2. ¿Cuántas de tus piezas raras detectó, comparado con las que detectaba DBSCAN la semana pasada?**
+
+El autoencoder detectó las **10 piezas anómalas de 10**, lo que representa un 100% de detección. Comparado con DBSCAN, el autoencoder también logró identificar las piezas raras y permitió evaluar su detección mediante el error de reconstrucción.
+
+**3. ¿Cuántas falsas alarmas produce sobre piezas normales?**
+
+El detector produjo **2 falsas alarmas de un total de 35 piezas normales**. Esto significa que algunas piezas normales fueron clasificadas como anomalías, pero la mayoría se identificó correctamente.
+
+### Avance del proyecto
+
+#### 1. Tabla de resultados
+
+| Resultado                       | Detectadas | Total | Tasa |
+|---------------------------------|------------|-------|------|
+| Anomalías                       | 10         | 10    | 100% |
+| Falsas alarmas sobre normales   | 2          | 35    | 5.71% |
+
+El autoencoder logró detectar todas las anomalías registradas. También produjo dos falsas alarmas entre las piezas normales.
+
+**Nota:** Estos resultados corresponden a las 10 ventanas de anomalías que había registrado anteriormente. Todavía falta ampliar `datos/anomalias.csv` a por lo menos 15 ventanas y volver a ejecutar el detector para actualizar la tabla.
+
+#### 2. ¿Qué tipo de anomalía detecta bien tu sistema y cuál se le escapa?
+
+El sistema detecta mejor los objetos que son muy diferentes a las piezas normales, porque sus características producen un error de reconstrucción más alto. En cambio, las anomalías más difíciles de detectar son las sutiles, como una pieza de las clases conocidas que tenga un pequeño daño o esté colocada en una posición incorrecta, ya que sus características pueden parecerse a las normales.
+
+Para comprobar cuáles se detectan y cuáles se escapan, es necesario probar diferentes tipos de anomalías.
+
+#### 3. ¿Qué acción vas a disparar cuando se detecte una anomalía?
+
+Cuando el autoencoder detecte una anomalía, el sistema enviará una señal al Arduino para activar el servomotor y desviar la pieza hacia una zona de rechazo. Así se evitará que una pieza desconocida o defectuosa continúe con las piezas clasificadas como normales.
+
+## SEMANA 13
+### BLOQUE 1
+
+#### Bloque 1: qué hace un sistema cuando no sabe
+
+**1. Diagrama de decisión completo**
+**1. Diagrama de decisión completo**
+
+```text
+              Llega una pieza
+                    |
+                    v
+          ¿Es una anomalía?
+          (Autoencoder)
+               /       \
+             Sí         No
+             |           |
+             v           v
+          RECHAZAR    Clasificar pieza
+                          |
+                          v
+                  ¿Confianza >= 0.6?
+                     /       \
+                   No         Sí
+                   |           |
+                   v           v
+                RECHAZAR   Ejecutar acción
+                           según su clase:
+                           chico, mediana
+                           o grande
+```
+
+**2. ¿Qué hace tu sistema ante una anomalía y por qué esa acción y no otra?**
+
+Cuando el autoencoder detecta una anomalía, el sistema activa el servomotor para enviar la pieza a una zona de rechazo. Elegí esta acción porque permite separar los objetos desconocidos o defectuosos de las piezas normales y evita que continúen por la banda transportadora. Es mejor rechazarlos que clasificarlos incorrectamente.
+
+**3. ¿Por qué el detector de anomalías va antes que el clasificador?**
+
+Porque primero se necesita comprobar que la pieza tenga características parecidas a las que el sistema conoce. Si se clasifica primero, el modelo siempre intentará asignarle una de las tres clases, aunque sea un objeto desconocido. El autoencoder permite detectar esas diferencias antes de tomar una decisión de clasificación.
+
+**4. Da un ejemplo de una pieza que pasaría el detector de anomalías pero debería ser rechazada por baja confianza.**
+
+Un ejemplo sería una pieza de tamaño intermedio entre chico y mediana. Puede tener características suficientemente parecidas a las piezas normales para pasar el detector de anomalías, pero el clasificador podría tener poca confianza para decidir entre esas dos clases. En ese caso, el sistema debe rechazarla en lugar de asignarle una clase incorrecta.
+
+### Bloque 2: control.py con anomalías
+
+**Tabla de acciones del sistema**
+
+| Clasificación | Carácter | Actuador | Efecto físico |
+|---|---|---|---|
+| Chico | A | Servomotor | Dirige la pieza a su posición correspondiente. |
+| Mediana | B | Servomotor | Dirige la pieza a su posición correspondiente. |
+| Grande | C | Servomotor | Dirige la pieza a su posición correspondiente. |
+| Rechazo | R | Servomotor | Envía la pieza a la zona de rechazo. |
+
+**¿Cómo funciona el control con anomalías?**
+
+Primero, el sistema analiza la pieza con el autoencoder para saber si es una anomalía. Si detecta algo fuera de lo normal, envía la orden de rechazo y no continúa con la clasificación. Si la pieza pasa esta revisión, el clasificador KNN determina si es chica, mediana o grande. También se revisa que la confianza sea suficiente; si es menor a 0.6, la pieza se rechaza.
+
+**¿Por qué se coloca el detector antes del clasificador?**
+
+Porque el clasificador solamente reconoce las tres clases con las que fue entrenado. El detector permite identificar piezas desconocidas o fuera de lo normal antes de que el clasificador intente asignarles una categoría.
+
+**Resultado del bloque**
+
+Se integró el detector de anomalías al bucle de control para que el sistema pueda distinguir entre piezas normales, piezas anómalas y clasificaciones con poca confianza. De esta manera, se agrega una decisión de rechazo antes de ejecutar la acción correspondiente.
+
+### Avance del proyecto
+
+#### 1. Medición del sistema completo en vivo
+
+Se realizaron pruebas para evaluar la clasificación de piezas normales, la detección de anomalías y las falsas alarmas.
+
+| Medición | Correctas | Total | Tasa |
+|---|---:|---:|---:|
+| Clasificación de piezas normales | ___ | 10 | ___% |
+| Detección de anomalías | ___ | 10 | ___% |
+| Falsas alarmas | ___ | 10 | ___% |
+
+#### 2. Anomalías que se escaparon
+
+La anomalía que no detectó el sistema fue: **[escribir qué pieza o situación no detectó]**.
+
+Considero que se escapó porque sus características eran parecidas a las de una pieza normal, por lo que el autoencoder no encontró suficiente diferencia para marcarla como anomalía.
+
+#### 3. Falsas alarmas
+
+Se presentaron **___ falsas alarmas** durante las pruebas.
+
+Una posible causa es que algunas piezas normales produjeran valores diferentes a los utilizados durante el entrenamiento, debido a variaciones en la lectura del sensor o en el procesamiento de las características.
+
+#### 4. Reflexión de cierre de la Unidad 3
+
+El detector de anomalías y el clasificador se parecen porque ambos analizan las características de las piezas para tomar una decisión. Sin embargo, trabajan de manera diferente: el detector identifica si una pieza se sale del comportamiento normal que aprendió, mientras que el clasificador determina a qué categoría pertenece una pieza, en este caso chica, mediana o grande.
+
+Trabajando juntos, el detector revisa primero si la pieza es normal y después el clasificador identifica su tamaño. Si se detecta una anomalía o la confianza de la clasificación es baja, el sistema manda la pieza a rechazo.
 
 ### Avance del proyecto
 Se comenzo con todo lo que tenemos que ver para crear carpetas, guardarlas de forma segura, lo commit y guardar.
