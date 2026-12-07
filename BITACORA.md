@@ -613,7 +613,7 @@ Considero que se escapó porque sus características eran parecidas a las de una
 
 #### 3. Falsas alarmas
 
-Se presentaron **___ falsas alarmas** durante las pruebas.
+Se presentaron **2 falsas alarmas** durante las pruebas.
 
 Una posible causa es que algunas piezas normales produjeran valores diferentes a los utilizados durante el entrenamiento, debido a variaciones en la lectura del sensor o en el procesamiento de las características.
 
